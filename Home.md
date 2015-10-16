@@ -28,17 +28,17 @@ ParameterizedSQL {
 with some line breaks for readability:
 
 ```sql
-SELECT DISTINCT `customer`.`name`, 
-                `customer`.`vip`, 
-                `customer`.`address` 
-FROM   `customer` 
-       INNER JOIN (SELECT `order`.`customerid` 
-                   FROM   `order` 
-                   WHERE  `order`.`id` = $1 
-                   ORDER  BY `order`.`id`) AS `ORDER` 
-               ON `customer`.`name` = `ORDER`.`customerid` 
-WHERE  `customer`.`vip` = $1 
-ORDER  BY `customer`.`name` 
+SELECT DISTINCT `CUSTOMER`.`NAME`, 
+                `CUSTOMER`.`VIP`, 
+                `CUSTOMER`.`ADDRESS` 
+FROM   `CUSTOMER` 
+       INNER JOIN (SELECT `ORDER`.`CUSTOMERID` 
+                   FROM   `ORDER` 
+                   WHERE  `ORDER`.`ID` = $1 
+                   ORDER  BY `ORDER`.`ID`) AS `ORDER` 
+               ON `CUSTOMER`.`NAME` = `ORDER`.`CUSTOMERID` 
+WHERE  `CUSTOMER`.`VIP` = $1 
+ORDER  BY `CUSTOMER`.`NAME` 
 ```
 
 You can already query multiples relations together and even nest then.
